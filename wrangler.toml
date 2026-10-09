@@ -1,7 +1,7 @@
 # EasyTier Cloudflare Relay — Durable Object 配置
 # 完整变量说明见《部署手册》
 
-name = "easytier-cf-relay"
+name = "easytier-relay"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
@@ -120,13 +120,13 @@ IP_BLOCK_CACHE_MS = "30000"
 # 启用时务必使用随机长路径 + 强 token（两道防线），参考部署手册「监控与管理端」章节
 # ---------------------------------------------------------------------------
 # 统计端点：自定义安全路径（不配置则 /metrics 完全禁用）
-# METRICS_PATH = "/m-please-change-me"
+METRICS_PATH = "/dash/metrics"
 # 统计端点 token（与 METRICS_PATH 同时配置才启用；支持 Bearer 头或 ?token= 参数）
 # METRICS_TOKEN = "please-change-me-to-a-long-random-string"
 # 健康检查路径（默认 /health）。配置后仅该路径返回 {"ok":true}，原 /health 返回 404（防指纹扫描，无需 token）
 # HEALTH_PATH = "/health"
 # Web 管理端路径（需与 ADMIN_TOKEN 同时配置才启用；页面壳公开、数据 API 鉴权）
-# ADMIN_PATH = "/admin-please-change-me"
+ADMIN_PATH = "/dash/admin"
 # 管理端 token（状态查看 / 踢出节点 / 删除分组）
 # ⚠️ 安全建议：token 属敏感信息，生产环境建议用
 #   npx wrangler secret put ADMIN_TOKEN
